@@ -5,6 +5,7 @@ import {defineConfig} from 'vite';
 export default defineConfig({
   base: undefined,
   build: {
+    emptyOutDir: true,
     target: 'baseline-widely-available',
     outDir: 'dist',
     sourcemap: true,
