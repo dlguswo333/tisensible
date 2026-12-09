@@ -16,6 +16,7 @@
         "uuid": "^14.0.1",
         "zod": "^4.6.5"
     },
+    "type": "module",
     "name": "tisensible",
     "version": "0.0.5",
     "description": "Utility application for showing values from sensors",
