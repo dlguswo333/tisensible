@@ -45,7 +45,7 @@ const Button = ({text, icon, to, replace, rightDivider}: ButtonProps) => {
         ref={navLinkRef}
         draggable={false}
         replace={replace}
-        className='relative text-black dark:text-white min-w-15 px-5 first-of-type:pl-6 last-of-type:pr-6 py-1.5 flex flex-col items-center justify-center text-[0.7rem]'
+        className='relative text-black dark:text-white min-w-15 px-5 first-of-type:pl-6 last-of-type:pr-6 py-1.5 flex flex-col items-center justify-center text-[0.7rem] active:bg-sky-300/20 transition-colors'
       >
         <div className='size-7.5 grid place-items-center'>{icon}</div>
         {text}
