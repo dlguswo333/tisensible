@@ -24,17 +24,21 @@ const Button = ({text, icon, to, replace, rightDivider}: ButtonProps) => {
 
   useEffect(() => {
     const navLink = navLinkRef.current;
-    if (!isActive || !navLink) {
+    const navBar = navLink?.parentElement;
+    if (!isActive || !navLink || !navBar) {
       return;
     }
     const update = () => {
-      const left = navLink.offsetLeft;
-      const width = navLink.offsetWidth;
+      const navLinkClientRect = navLink.getBoundingClientRect();
+      const navBarClientRect = navBar.getBoundingClientRect();
+      const left = navLinkClientRect.left - navBarClientRect.left - navBar.clientLeft;
+      const width = navLinkClientRect.width;
       setHighlight({left, width});
     };
     update();
     const resizeObserver = new ResizeObserver(update);
     resizeObserver.observe(navLink);
+    resizeObserver.observe(navBar);
     return () => resizeObserver.disconnect();
   }, [isActive, setHighlight]);
 
