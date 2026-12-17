@@ -15,7 +15,7 @@ type ButtonProps = {
   rightDivider?: boolean;
 };
 
-const highlightAtom = atomWithReset<null | {left: number; width: number}>(null);
+const highlightAtom = atomWithReset<null | {left: number; scaleX: number}>(null);
 
 const Button = ({text, icon, to, replace, rightDivider}: ButtonProps) => {
   const navLinkRef = useRef<HTMLAnchorElement>(null);
@@ -32,8 +32,11 @@ const Button = ({text, icon, to, replace, rightDivider}: ButtonProps) => {
       const navLinkClientRect = navLink.getBoundingClientRect();
       const navBarClientRect = navBar.getBoundingClientRect();
       const left = navLinkClientRect.left - navBarClientRect.left - navBar.clientLeft;
-      const width = navLinkClientRect.width;
-      setHighlight({left, width});
+      const navBarBorderLeftWidth = parseFloat(getComputedStyle(navBar).borderLeftWidth);
+      const navBarBorderRightWidth = parseFloat(getComputedStyle(navBar).borderRightWidth);
+      const scaleX =
+        navLinkClientRect.width / (navBarClientRect.width - navBarBorderLeftWidth - navBarBorderRightWidth);
+      setHighlight({left, scaleX});
     };
     update();
     const resizeObserver = new ResizeObserver(update);
@@ -66,11 +69,11 @@ const ButtonHighlight = () => {
     return null;
   }
 
-  const {left, width} = highlight;
+  const {left, scaleX} = highlight;
   return (
     <span
-      className={`absolute bg-sky-300/50 w-px h-full transition-[transform,width] duration-200 ease-out`}
-      style={{transform: `translateX(${left}px) scaleX(${width})`, transformOrigin: 'left center'}}
+      className={`absolute bg-sky-300/50 w-full h-full transition-[transform,width] duration-200 ease-out`}
+      style={{transform: `translateX(${left}px) scaleX(${scaleX})`, transformOrigin: 'left center'}}
     />
   );
 };
