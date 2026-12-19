@@ -72,7 +72,7 @@ const ButtonHighlight = () => {
   const {left, scaleX} = highlight;
   return (
     <span
-      className={`absolute bg-sky-300/50 w-full h-full transition-[transform,width] duration-200 ease-out`}
+      className={`absolute bg-sky-300/50 will-change-transform w-full h-full transition-transform duration-200 ease-out`}
       style={{transform: `translateX(${left}px) scaleX(${scaleX})`, transformOrigin: 'left center'}}
     />
   );
