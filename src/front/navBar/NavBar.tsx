@@ -31,11 +31,12 @@ const Button = ({text, icon, to, replace, rightDivider}: ButtonProps) => {
     const update = () => {
       const navLinkClientRect = navLink.getBoundingClientRect();
       const navBarClientRect = navBar.getBoundingClientRect();
-      const left = navLinkClientRect.left - navBarClientRect.left - navBar.clientLeft;
       const navBarBorderLeftWidth = parseFloat(getComputedStyle(navBar).borderLeftWidth);
       const navBarBorderRightWidth = parseFloat(getComputedStyle(navBar).borderRightWidth);
+      const left = navLinkClientRect.left - navBarClientRect.left - navBarBorderLeftWidth - 1 / devicePixelRatio;
       const scaleX =
-        navLinkClientRect.width / (navBarClientRect.width - navBarBorderLeftWidth - navBarBorderRightWidth);
+        (navLinkClientRect.width + 2 / devicePixelRatio) /
+        (navBarClientRect.width - navBarBorderLeftWidth - navBarBorderRightWidth);
       setHighlight({left, scaleX});
     };
     update();
