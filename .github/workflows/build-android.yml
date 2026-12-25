@@ -50,7 +50,7 @@ jobs:
           --ks-key-alias "$KEY_ALIAS" \
           --ks-pass pass:"$KEY_PASSWORD" \
           --key-pass pass:"$KEY_PASSWORD" \
-          --out app-release-signed.apk \
+          --out "tisensible-$GITHUB_REF_NAME" \
           app-release-unsigned-aligned.apk
         rm keystore.jks
 
@@ -58,5 +58,5 @@ jobs:
       uses: actions/upload-artifact@v7
       with:
         name: tisensible-${{ github.REF_NAME }}.apk
-        path: app-release-signed.apk
+        path: "tisensible-$GITHUB_REF_NAME"
         retention-days: 10
