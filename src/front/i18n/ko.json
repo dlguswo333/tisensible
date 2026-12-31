@@ -17,6 +17,7 @@
     "speedometer.travelDirection": "이동 방향",
     "speedometer.notAvailable": "주어지지 않음",
     "settings.title": "설정",
+    "settings.goBack": "뒤로 가기",
     "settings.general": "일반",
     "settings.language": "언어",
     "settings.theme": "테마",
