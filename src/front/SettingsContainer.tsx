@@ -1,5 +1,6 @@
 import type {PropsWithChildren} from 'react';
 import {useTranslation} from 'react-i18next';
+import BackButton from './BackButton';
 import {langs} from './i18n';
 import useLang from './i18n/useLang';
 import {themes} from './theme/index';
@@ -34,9 +35,10 @@ const SettingsContainer = () => {
 
   return (
     <div className='mx-auto size-full max-w-lg px-4 text-black dark:text-white'>
-      <div>
+      <header className='flex flex-row items-center justify-start gap-3'>
+        <BackButton />
         <h1 className='py-3.5 text-2xl font-bold'>{t('settings.title')}</h1>
-      </div>
+      </header>
       <Section>
         <SectionTitle>{t('settings.general')}</SectionTitle>
         <Setting>
